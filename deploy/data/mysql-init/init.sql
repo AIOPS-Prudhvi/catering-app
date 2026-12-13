@@ -1,0 +1,2 @@
+CREATE DATABASE IF NOT EXISTS catering_orders;
+CREATE DATABASE IF NOT EXISTS catering_payments;

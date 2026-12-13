@@ -1,0 +1,17 @@
+# The nginx image replaces ${APP_HOST} with the environment variable at container start.
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Each /api/<name> path is forwarded to one backend service on the APP server.
+    location /api/users         { proxy_pass http://${APP_HOST}:3001/users; }
+    location /api/menu          { proxy_pass http://${APP_HOST}:5000/menu; }
+    location /api/orders        { proxy_pass http://${APP_HOST}:8080/orders; }
+    location /api/payments      { proxy_pass http://${APP_HOST}:3002/payments; }
+    location /api/notifications { proxy_pass http://${APP_HOST}:3003/notifications; }
+}

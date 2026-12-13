@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spice Route Catering</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🍽️ Spice Route Catering</h1>
+    <div id="userbar"></div>
+  </header>
+
+  <main>
+    <p id="message" class="message" hidden></p>
+
+    <!-- Shown when logged out -->
+    <section id="auth" class="grid2">
+      <form id="loginForm" class="card">
+        <h2>Login</h2>
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="password" type="password" placeholder="Password" required>
+        <button>Login</button>
+      </form>
+      <form id="registerForm" class="card">
+        <h2>Create account</h2>
+        <input name="name" placeholder="Full name" required>
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="phone" placeholder="Phone">
+        <input name="password" type="password" placeholder="Password" required>
+        <button>Register</button>
+      </form>
+    </section>
+
+    <!-- Shown when logged in -->
+    <div id="app" hidden>
+      <section class="card">
+        <h2>1. Your event</h2>
+        <div class="grid2">
+          <label>Event type <select id="eventType"></select></label>
+          <label>Event date <input id="eventDate" type="date"></label>
+          <label>Number of guests <input id="guests" type="number" min="1" value="50"></label>
+          <label>Venue address <input id="address" placeholder="Hall / address"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Pick your menu</h2>
+        <div id="cuisineTabs" class="tabs"></div>
+        <div id="menuGrid" class="menu"></div>
+      </section>
+
+      <section class="card">
+        <h2>3. Summary &amp; payment</h2>
+        <ul id="summaryList"></ul>
+        <p>Per plate: <b id="perPlate">₹0</b> &nbsp;|&nbsp; Total: <b id="grandTotal">₹0</b></p>
+        <label>Payment method
+          <select id="payMethod"><option>UPI</option><option>Card</option><option>Net Banking</option></select>
+        </label>
+        <button id="orderBtn">Place order &amp; pay</button>
+        <small>Demo payment: no real money is charged.</small>
+      </section>
+
+      <div class="grid2">
+        <section class="card"><h2>My orders</h2><ul id="orderList"></ul></section>
+        <section class="card"><h2>Notifications</h2><ul id="noteList"></ul></section>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

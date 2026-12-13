@@ -1,0 +1,8 @@
+# Runs on the WEB EC2 instance: static frontend served by nginx, which also proxies /api/* to the app server
+services:
+  frontend:
+    build: ../../frontend
+    ports: ["80:80"]
+    environment:
+      APP_HOST: ${APP_HOST}
+    restart: unless-stopped

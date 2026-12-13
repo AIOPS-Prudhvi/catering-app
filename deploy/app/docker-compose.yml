@@ -1,0 +1,54 @@
+# Runs on the APP EC2 instance: the 5 backend services
+services:
+  user-service:                      # Node.js + MongoDB
+    build: ../../services/user-service
+    ports: ["3001:3001"]
+    environment:
+      MONGO_URL: mongodb://root:${MONGO_PASSWORD}@${DATA_HOST}:27017/catering_users?authSource=admin
+      JWT_SECRET: ${JWT_SECRET}
+    restart: unless-stopped
+
+  menu-service:                      # Python + MongoDB + Redis
+    build: ../../services/menu-service
+    ports: ["5000:5000"]
+    environment:
+      MONGO_URL: mongodb://root:${MONGO_PASSWORD}@${DATA_HOST}:27017/catering_menu?authSource=admin
+      REDIS_HOST: ${DATA_HOST}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    restart: unless-stopped
+
+  order-service:                     # Java Spring Boot + MySQL + RabbitMQ
+    build: ../../services/order-service
+    ports: ["8080:8080"]
+    environment:
+      MYSQL_URL: jdbc:mysql://${DATA_HOST}:3306/catering_orders
+      MYSQL_USER: root
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      RABBIT_HOST: ${DATA_HOST}
+      RABBIT_USER: ${RABBIT_USER}
+      RABBIT_PASSWORD: ${RABBIT_PASSWORD}
+    restart: unless-stopped
+
+  payment-service:                   # Node.js + MySQL + RabbitMQ (separate service)
+    build: ../../services/payment-service
+    ports: ["3002:3002"]
+    environment:
+      MYSQL_HOST: ${DATA_HOST}
+      MYSQL_USER: root
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      RABBIT_HOST: ${DATA_HOST}
+      RABBIT_USER: ${RABBIT_USER}
+      RABBIT_PASSWORD: ${RABBIT_PASSWORD}
+      ORDER_SERVICE_URL: http://order-service:8080   # same host, reached by service name
+    restart: unless-stopped
+
+  notification-service:              # Node.js + RabbitMQ + Redis
+    build: ../../services/notification-service
+    ports: ["3003:3003"]
+    environment:
+      RABBIT_HOST: ${DATA_HOST}
+      RABBIT_USER: ${RABBIT_USER}
+      RABBIT_PASSWORD: ${RABBIT_PASSWORD}
+      REDIS_HOST: ${DATA_HOST}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    restart: unless-stopped
